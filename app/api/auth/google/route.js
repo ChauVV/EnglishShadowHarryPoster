@@ -41,5 +41,6 @@ export async function POST(request) {
 
   const response = NextResponse.json(clientPayload(result.data, info));
   if (refreshToken) response.cookies.set(REFRESH_COOKIE, seal({ rt: refreshToken, sub: profile.sub, ...info }), cookieOptions());
+  else console.warn('[auth] Google không trả refresh token và trình duyệt chưa có cookie cũ: thiết bị này sẽ mất phiên sau khoảng 1 giờ');
   return response;
 }
