@@ -2,10 +2,12 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { FaYoutube } from 'react-icons/fa';
+import { FiClock } from 'react-icons/fi';
 import DeleteLessonButton from '../../components/DeleteLessonButton';
 import SiteHeader from '../../components/SiteHeader';
 import { authHeader, useGoogleUser } from '../../lib/googleAuth';
 import { useI18n } from '../../lib/i18n';
+import { formatTime } from '../../lib/sentences';
 import { useGenerateLesson } from '../../lib/useGenerateLesson';
 import { useYouTubeLessons } from '../../lib/useYouTubeLessons';
 import { useTurnsLeft } from '../../lib/ytClient';
@@ -102,7 +104,12 @@ export default function YouTubeHome() {
                     <img src={`https://i.ytimg.com/vi/${l.id}/mqdefault.jpg`} alt="" loading="lazy" className="aspect-video w-28 shrink-0 rounded-lg bg-slate-200 dark:bg-slate-700 object-cover" />
                     <span className="min-w-0">
                       <span className="block truncate text-[13px] font-semibold group-hover:text-emerald-700 dark:group-hover:text-emerald-300">{l.title}</span>
-                      <span className="block text-xs text-slate-500 dark:text-slate-400">{y.sentenceCount(l.count)}</span>
+                      {l.seconds > 0 && (
+                        <span className="flex items-center gap-1 text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                          <FiClock className="h-3 w-3" aria-hidden="true" />
+                          {formatTime(l.seconds)}
+                        </span>
+                      )}
                     </span>
                   </Link>
                   <DeleteLessonButton

@@ -311,9 +311,10 @@ function YouTubeRow({ lessons, suggested }) {
                 <span className="absolute inset-0 flex items-center justify-center bg-black/30 text-white opacity-0 transition group-hover:opacity-100">
                   <PlayIcon className="h-8 w-8" />
                 </span>
-                {lesson.count > 0 && (
-                  <span className="absolute bottom-1.5 right-1.5 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-medium tabular-nums text-white">
-                    {t.youtubeSentences(lesson.count)}
+                {lesson.seconds > 0 && (
+                  <span className="absolute bottom-1.5 right-1.5 inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-medium tabular-nums text-white">
+                    <ClockIcon className="h-3 w-3" />
+                    {formatTime(lesson.seconds)}
                   </span>
                 )}
               </span>

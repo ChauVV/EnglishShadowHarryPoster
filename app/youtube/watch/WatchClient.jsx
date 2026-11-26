@@ -11,7 +11,7 @@ import { authHeader, ensureSession, freshAuthHeader, signIn } from '../../../lib
 import { useI18n } from '../../../lib/i18n';
 import { errorText } from '../../../lib/i18nYoutube';
 import { SEG_VERSION, buildSentences, extractVideoId, mergeSentences, resplitSentences, shiftLines } from '../../../lib/youtube';
-import { clearKey, getKey, isValidKeyFormat, loadLesson, loadRaw, nextResetLabel, saveLesson, saveQuota, saveRaw } from '../../../lib/ytClient';
+import { clearKey, getKey, isValidKeyFormat, loadLesson, loadRaw, markDriveSeen, nextResetLabel, saveLesson, saveQuota, saveRaw } from '../../../lib/ytClient';
 
 const WINDOW = 250; // số dòng phụ đề gửi AI mỗi lần (bài dài thì chia thành nhiều lần chạy song song)
 const MIN_WINDOW = 60; // lần gọi nhỏ hơn mức này thì không chia nhỏ thêm
@@ -70,7 +70,9 @@ function Lesson({ videoId, exportMode }) {
     sync.timer = null;
     const session = await ensureSession();
     if (!session?.drive || sentencesRef.current.length === 0) return;
-    uploadLesson(session.token, videoId, { title: titleRef.current, sentences: sentencesRef.current, ...metaRef.current }).catch(() => {});
+    uploadLesson(session.token, videoId, { title: titleRef.current, sentences: sentencesRef.current, ...metaRef.current })
+      .then(() => markDriveSeen([videoId]))
+      .catch(() => {});
   }, [sync, videoId]);
 
   // Cập nhật bản đầy đủ và lưu lại; display = true thì hiện lên màn hình
@@ -367,6 +369,7 @@ function Lesson({ videoId, exportMode }) {
           const data = hit && (await downloadLesson(session.token, hit.fileId));
           if (id !== runId.current) return;
           if (Array.isArray(data?.sentences) && data.sentences.length > 0) {
+            markDriveSeen([videoId]); // bài này chắc chắn đang có trên Drive
             saveLesson(videoId, data);
             return openLesson(data);
           }

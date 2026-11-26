@@ -15,7 +15,6 @@ const DICT = {
     linkLabel: 'Link YouTube',
     linkPlaceholder: 'Dán link YouTube có phụ đề tiếng Anh...',
     generate: 'Tạo bài học',
-    youtubeSentences: (n) => `${n} câu`,
     youtubeReadyHint: 'Đã dịch sẵn: mở học ngay, không cần đăng nhập và không tốn lượt dịch.',
     youtubeCostHint: 'Tạo bài từ video này tốn 1 lượt dịch link video YouTube. Mở lại bài đã tạo thì không tốn thêm.',
     heroDesc:
@@ -81,7 +80,6 @@ const DICT = {
     linkLabel: 'YouTube link',
     linkPlaceholder: 'Paste a YouTube link with English subtitles...',
     generate: 'Generate',
-    youtubeSentences: (n) => `${n} ${n === 1 ? 'sentence' : 'sentences'}`,
     youtubeReadyHint: 'Already translated: opens right away, no sign-in needed and no translation used.',
     youtubeCostHint: 'Creating a lesson from this video uses 1 YouTube video translation. Reopening a lesson you already made is free.',
     heroDesc:
